@@ -1,0 +1,6 @@
+[
+  {"id": "world-base", "name": "World (coarse, for first launch)", "kind": "map", "minzoom": 0, "maxzoom": 4},
+  {"id": "planet", "name": "Planet", "kind": "map", "minzoom": 0, "maxzoom": 6},
+  {"id": "us-co", "name": "Colorado", "kind": "map", "minzoom": 0, "maxzoom": 14, "bbox": "-109.0603,36.9925,-102.0415,41.0034"},
+  {"id": "us-co-terrain", "name": "Colorado terrain", "kind": "terrain", "minzoom": 0, "maxzoom": 11, "bbox": "-109.0603,36.9925,-102.0415,41.0034"}
+]

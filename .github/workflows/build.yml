@@ -1,0 +1,39 @@
+name: Build packs
+
+on:
+  push:
+    branches: [main, claude/project-thread-vgwqyb]
+    paths: [packs.json, scripts/**, .github/workflows/build.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to publish a release
+
+concurrency: build-packs
+
+jobs:
+  packs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install the pmtiles tool
+        run: go install github.com/protomaps/go-pmtiles@v1.31.2
+
+      - name: Build the packs
+        run: |
+          scripts/build_packs.py --pmtiles "$(go env GOPATH)/bin/go-pmtiles" \
+            --download-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/maps-$GITHUB_RUN_NUMBER"
+
+      - name: Publish a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "maps-$GITHUB_RUN_NUMBER" out/*.pmtiles out/catalog.json --latest \
+            --target "$GITHUB_SHA" --title "Map packs $GITHUB_RUN_NUMBER" \
+            --notes "Built from the files listed in catalog.json. See the README for credits."
