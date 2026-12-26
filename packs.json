@@ -1,6 +1,5 @@
 [
-  {"id": "world-base", "name": "World (coarse, for first launch)", "kind": "map", "minzoom": 0, "maxzoom": 4},
-  {"id": "planet", "name": "Planet", "kind": "map", "minzoom": 0, "maxzoom": 6},
+  {"id": "planet", "name": "Planet", "kind": "map", "minzoom": 0, "maxzoom": 3},
   {"id": "north-america", "name": "North America", "kind": "map", "minzoom": 0, "maxzoom": 9, "bbox": "-170,7,-50,84"},
   {"id": "north-america-terrain", "name": "North America terrain", "kind": "terrain", "minzoom": 0, "maxzoom": 8, "bbox": "-170,7,-50,84"},
   {"id": "us", "name": "USA (lower 48)", "kind": "map", "minzoom": 0, "maxzoom": 11, "bbox": "-125,24,-66.5,49.5"},
