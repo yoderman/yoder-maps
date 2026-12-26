@@ -6,7 +6,7 @@ The packs are PMTiles files attached to this repository's releases, not committe
 `catalog.json` in the newest release lists them with their size, checksum and download address.
 `packs.json` says which packs to build.
 To avoid storing anything twice, each pack holds only the zoom levels that the wider packs don't,
-so a state pack needs the USA, North America and planet packs under it. Run the **Build packs** workflow to publish a new release.
+so a state pack needs the North America and planet packs under it. Run the **Build packs** workflow to publish a new release.
 
 ## Credits
 

@@ -2,8 +2,6 @@
   {"id": "planet", "name": "Planet", "kind": "map", "minzoom": 0, "maxzoom": 3},
   {"id": "north-america", "name": "North America", "kind": "map", "minzoom": 4, "maxzoom": 9, "bbox": "-170,7,-50,84"},
   {"id": "north-america-terrain", "name": "North America terrain", "kind": "terrain", "minzoom": 0, "maxzoom": 7, "bbox": "-170,7,-50,84"},
-  {"id": "us", "name": "USA (lower 48)", "kind": "map", "minzoom": 10, "maxzoom": 11, "bbox": "-125,24,-66.5,49.5"},
-  {"id": "us-terrain", "name": "USA terrain (lower 48)", "kind": "terrain", "minzoom": 8, "maxzoom": 8, "bbox": "-125,24,-66.5,49.5"},
-  {"id": "us-co", "name": "Colorado", "kind": "map", "minzoom": 12, "maxzoom": 14, "bbox": "-109.0603,36.9925,-102.0415,41.0034"},
-  {"id": "us-co-terrain", "name": "Colorado terrain", "kind": "terrain", "minzoom": 9, "maxzoom": 11, "bbox": "-109.0603,36.9925,-102.0415,41.0034"}
+  {"id": "us-co", "name": "Colorado", "kind": "map", "minzoom": 10, "maxzoom": 14, "bbox": "-109.0603,36.9925,-102.0415,41.0034"},
+  {"id": "us-co-terrain", "name": "Colorado terrain", "kind": "terrain", "minzoom": 8, "maxzoom": 11, "bbox": "-109.0603,36.9925,-102.0415,41.0034"}
 ]
