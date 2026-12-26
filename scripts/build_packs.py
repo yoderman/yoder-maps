@@ -51,11 +51,12 @@ def main():
     for pack in json.loads((ROOT / "packs.json").read_text()):
         path = out / f"{pack['id']}.pmtiles"
         command = [args.pmtiles, "extract", map_url if pack["kind"] == "map" else TERRAIN_URL, str(path),
-                   f"--maxzoom={pack['maxzoom']}"]
+                   f"--minzoom={pack['minzoom']}", f"--maxzoom={pack['maxzoom']}"]
         if "bbox" in pack:
             command.append(f"--bbox={pack['bbox']}")
         subprocess.run(command, check=True)
         subprocess.run([args.pmtiles, "verify", str(path)], check=True)
+        subprocess.run([args.pmtiles, "show", str(path)], check=True)
         size = path.stat().st_size
         if size >= ASSET_LIMIT:
             raise SystemExit(f"{path.name} is {size} bytes, too big for one release file")
