@@ -5,6 +5,11 @@ on:
     branches: [main, claude/project-thread-vgwqyb]
     paths: [packs.json, scripts/**, .github/workflows/build.yml]
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: Cut every pack afresh (devices download them all again)
+        type: boolean
+        default: false
 
 permissions:
   contents: write # to publish a release
@@ -25,15 +30,20 @@ jobs:
       - name: Install the pmtiles tool
         run: go install github.com/protomaps/go-pmtiles@v1.31.2
 
+      - name: Install the OpenStreetMap reader
+        run: pip install --break-system-packages osmium==4.4.0
+
       - name: Build the packs
+        env:
+          REFRESH: ${{ inputs.refresh && '--refresh' || '' }}
         run: |
           scripts/build_packs.py --pmtiles "$(go env GOPATH)/bin/go-pmtiles" \
-            --download-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/maps-$GITHUB_RUN_NUMBER"
+            --download-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/maps-$GITHUB_RUN_NUMBER" $REFRESH
 
       - name: Publish a release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "maps-$GITHUB_RUN_NUMBER" out/*.pmtiles out/catalog.json --latest \
+          gh release create "maps-$GITHUB_RUN_NUMBER" out/*.pmtiles out/*.bin out/catalog.json --latest \
             --target "$GITHUB_SHA" --title "Map packs $GITHUB_RUN_NUMBER" \
             --notes "Built from the files listed in catalog.json. See the README for credits."
